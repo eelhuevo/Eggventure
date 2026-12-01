@@ -239,10 +239,10 @@
     .btn-fullscreen:disabled { opacity: .5; cursor: not-allowed; }
 
     .game-stage {
-      position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+      /* Proporción del build Unity (canvas 960x600 + pie 38px) para que se vea completo */
+      position: relative; aspect-ratio: 960 / 638; overflow: hidden;
       background: #070B12; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
     }
-    /* REEMPLAZAR: ruta del build WebGL si tu exportación Unity está en otra carpeta */
     .game-stage iframe { display: block; width: 100%; height: 100%; border: 0; background: #070B12; overflow: hidden; }
     .game-stage:fullscreen { border-radius: 0; background: #000; }
     .game-stage:fullscreen iframe { width: 100vw; height: 100vh; }
@@ -276,8 +276,24 @@
     }
     .hint { margin-top: 1.3rem; padding: .8rem 1rem; border-left: 2px solid var(--mint); background: rgba(167,232,210,.06); border-radius: 0 8px 8px 0; font-size: .88rem; color: #C9D6E4; }
 
+
     /* ==========================================================
-       7. TRÁILER
+       7. GALERÍA
+       ========================================================== */
+    .gallery-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
+    .shot {
+      margin: 0; overflow: hidden; border: 1px solid var(--line);
+      border-radius: var(--radius-md); background: var(--surface);
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .shot:hover { transform: translateY(-4px); border-color: rgba(167,232,210,.28); box-shadow: var(--shadow); }
+    .shot img { width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #0B111C; }
+    .shot[hidden] { display: none; }
+    /* ==========================================================
+       8. TRÁILER
        ========================================================== */
     .trailer-grid { display: grid; gap: 2rem; align-items: center; }
     @media (min-width: 980px) { .trailer-grid { grid-template-columns: minmax(0, 1.6fr) minmax(280px, .8fr); } }
@@ -294,7 +310,7 @@
     .credit-line { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
 
     /* ==========================================================
-       8. GDD
+       9. GDD
        ========================================================== */
     .gdd-card {
       position: relative; overflow: hidden; text-align: center; padding: clamp(2rem, 5vw, 3.4rem) 1.5rem;
@@ -311,7 +327,7 @@
     .gdd-note { margin-top: 1rem !important; font-size: .82rem; color: var(--muted) !important; }
 
     /* ==========================================================
-       9. SOBRE EL JUEGO
+       10. SOBRE EL JUEGO
        ========================================================== */
     .block + .block { margin-top: 3.2rem; padding-top: 2.4rem; border-top: 1px solid var(--line); }
     .block h3 { font-size: clamp(1.4rem, 3vw, 1.85rem); margin-bottom: .5rem; }
@@ -352,7 +368,7 @@
     .spec-row dd { color: var(--text); font-size: .92rem; }
 
     /* ==========================================================
-       10. EQUIPO, CRÉDITOS Y ESTADO
+       11. EQUIPO, CRÉDITOS Y ESTADO
        ========================================================== */
     .person { display: flex; gap: 1rem; align-items: flex-start; }
     .person-mark { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; border-radius: 12px; background: rgba(167,232,210,.12); color: var(--mint); font-family: 'Fredoka', sans-serif; font-weight: 700; }
@@ -371,7 +387,7 @@
     .resources .card p { margin-top: .35rem; }
 
     /* ==========================================================
-       11. FOOTER
+       12. FOOTER
        ========================================================== */
     .site-footer { background: #0A0F18; border-top: 1px solid var(--line); padding: 3rem 0 1.5rem; }
     .footer-grid { display: grid; gap: 2rem; }
@@ -384,7 +400,7 @@
     .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: #7E8CA1; font-size: .82rem; }
 
     /* ==========================================================
-       12. MOVIMIENTO REDUCIDO / SIN JS
+       13. MOVIMIENTO REDUCIDO / SIN JS
        ========================================================== */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -409,7 +425,6 @@
   <!-- ===================== HEADER FIJO ===================== -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <!-- REEMPLAZAR: nombre del proyecto (Eggventure) -->
       <a class="brand" href="#inicio" aria-label="Eggventure / Amneggsia, ir al inicio">
         <span class="brand-mark" aria-hidden="true"></span>
         <span>Eggventure <small>/ Amneggsia</small></span>
@@ -422,6 +437,7 @@
 
       <nav class="nav" id="navPrincipal" aria-label="Navegación principal">
         <a href="#juego">Juego</a>
+        <a href="#galeria">Galería</a>
         <a href="#trailer">Tráiler</a>
         <a href="#gdd">GDD</a>
         <a href="#equipo">Equipo</a>
@@ -435,7 +451,6 @@
       <div class="container hero-grid">
         <div class="hero-copy reveal">
           <p class="eyebrow">Eggventure · Proyecto académico</p>
-          <!-- REEMPLAZAR: título del juego disponible -->
           <h1 id="hero-title">Amneggsia</h1>
           <p class="hero-subtitle">Memoria y ritmo en 3D</p>
           <p class="hero-hook">Cuatro huevitos repiten, turno tras turno, una secuencia de luces y sonidos que crece en cada ronda. Cada nota acertada suma un punto; un error termina la partida.</p>
@@ -461,7 +476,6 @@
         <div class="hero-art reveal" style="--delay: 100ms">
           <div class="art-frame">
             <span class="art-label">Los cuatro huevos</span>
-            <!-- REEMPLAZAR: arte de los personajes (assets/huevos-amneggsia.svg) -->
             <img src="assets/huevos-amneggsia.svg"
                  alt="Los cuatro huevos de Amneggsia: azul arriba, rojo abajo, verde a la izquierda y amarillo a la derecha"
                  width="640" height="480">
@@ -477,7 +491,6 @@
         <div class="section-head reveal">
           <p class="eyebrow">01 · Jugar</p>
           <h2 id="juego-title">Amneggsia en el navegador</h2>
-          <p>La versión WebGL se ejecuta en escritorio sin instalaciones. Observa la secuencia y repite el orden con el teclado.</p>
         </div>
 
         <div class="game-layout">
@@ -494,15 +507,12 @@
               </div>
 
               <div class="game-stage" id="gameStage">
-                <!-- REEMPLAZAR: URL del build de Unity WebGL.
-                     Por defecto se espera la carpeta Build/ junto a este index.html. -->
                      <iframe src="Build/index.html"
                         title="Amneggsia: juego de memoria y ritmo en Unity WebGL"
                         allow="fullscreen; gamepad; autoplay; clipboard-write"
                         loading="eager"
                         scrolling="no"></iframe>
               </div>
-              <p class="game-note">Si no carga, verifica que la carpeta <strong>Build/</strong> esté junto a este archivo HTML.</p>
             </div>
 
             <!-- Se muestra solo si el navegador no soporta WebGL -->
@@ -546,62 +556,71 @@
       </div>
     </section>
 
-    <!-- ===================== TRÁILER ===================== -->
-    <section class="section section--alt" id="trailer" aria-labelledby="trailer-title">
+
+    <!-- ===================== GALERÍA ===================== -->
+    <section class="section section--alt" id="galeria" aria-labelledby="galeria-title">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">02 · Tráiler</p>
+          <p class="eyebrow">02 · Galería</p>
+          <h2 id="galeria-title">Capturas del juego</h2>
+          <p>Una mirada a la cocina, los menús y la partida en Amneggsia.</p>
+        </div>
+
+        <div class="gallery-grid reveal">
+          <!-- Coloca tus capturas en assets/screenshots/ con estos nombres, o ajusta las rutas. -->
+          <figure class="shot"><img src="assets/screenshots/captura-1.png" alt="Captura de Amneggsia: vista del juego" decoding="async" onerror="this.closest('.shot').hidden=true"></figure>
+          <figure class="shot"><img src="assets/screenshots/captura-2.png" alt="Captura de Amneggsia: secuencia en partida" decoding="async" onerror="this.closest('.shot').hidden=true"></figure>
+          <figure class="shot"><img src="assets/screenshots/captura-3.png" alt="Captura de Amneggsia: menú o interfaz" decoding="async" onerror="this.closest('.shot').hidden=true"></figure>
+          <figure class="shot"><img src="assets/screenshots/captura-4.png" alt="Captura de Amneggsia: escena de la cocina" decoding="async" onerror="this.closest('.shot').hidden=true"></figure>
+          <figure class="shot"><img src="assets/screenshots/captura-5.png" alt="Captura de Amneggsia: pantalla de puntaje" decoding="async" onerror="this.closest('.shot').hidden=true"></figure>
+          <figure class="shot"><img src="assets/screenshots/captura-6.png" alt="Captura de Amneggsia: dificultad o ajustes" decoding="async" onerror="this.closest('.shot').hidden=true"></figure>
+        </div>
+      </div>
+    </section>
+    <!-- ===================== TRÁILER ===================== -->
+    <section class="section" id="trailer" aria-labelledby="trailer-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">03 · Tráiler</p>
           <h2 id="trailer-title">Amneggsia en movimiento</h2>
-          <p>Video de 30 a 90 segundos, reproducido en la página sin descarga.</p>
+          <p>Un recorrido por la cocina, la secuencia de rondas y el ritmo de juego.</p>
         </div>
 
         <div class="trailer-grid">
           <div class="video-frame reveal">
-            <!-- AQUÍ PEGA LA URL DEL TRÁILER -->
-            <!-- Sustituye VIDEO_ID por el ID real del video de YouTube (o usa <video src="trailer.mp4" controls>). -->
-            <iframe src="https://www.youtube.com/embed/VIDEO_ID"
-                    title="Tráiler de Amneggsia"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen
-                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <video src="trailer.mp4" controls playsinline preload="metadata"
+                   title="Tráiler de Amneggsia"
+                   style="width:100%;height:100%;display:block;background:#000;"></video>
           </div>
 
           <div class="trailer-info reveal" style="--delay: 110ms">
             <h3>Secuencia, ritmo y puntaje</h3>
-            <p>El tráiler muestra la cocina 3D, la progresión de rondas y la pantalla final de puntaje. Los créditos de cierre incluyen al estudiante, el docente, el paralelo y la gestión.</p>
-            <ul class="spec-list">
-              <li><span class="check" aria-hidden="true">✓</span> Menús e instrucciones</li>
-              <li><span class="check" aria-hidden="true">✓</span> Dificultades y comidas decorativas</li>
-              <li><span class="check" aria-hidden="true">✓</span> Pantalla de puntaje final</li>
-            </ul>
-            <p class="credit-line">Créditos: Guzmán Choque Marco Antonio · Ing. Marco Avendaño Ajata · Paralelo “A” · Gestión II – 2026 · La Paz, 10 de agosto de 2026.</p>
+            <p>Observa cómo la secuencia crece en cada ronda, cómo cambian las dificultades y cómo termina la partida cuando se agota el tiempo o se falla una nota.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================== GDD ===================== -->
-    <section class="section" id="gdd" aria-labelledby="gdd-title">
+    <section class="section section--alt" id="gdd" aria-labelledby="gdd-title">
       <div class="container">
         <div class="gdd-card reveal">
-          <p class="eyebrow">03 · Documentación</p>
+          <p class="eyebrow">04 · Documentación</p>
           <h2 id="gdd-title">Game Design Document</h2>
-          <p>Documento final con mecánicas, reglas, progresión, personajes, escenario, ficha técnica y créditos de la versión entregada.</p>
+          <p>Mecánicas, reglas, progresión, personajes, escenario, ficha técnica y créditos del proyecto.</p>
           <div class="gdd-chips">
             <span class="tag">Mecánica</span><span class="tag">Reglas</span><span class="tag">Dificultades</span><span class="tag">Personajes</span><span class="tag">Ficha técnica</span>
           </div>
-          <!-- REEMPLAZAR: ruta real del PDF del GDD final -->
           <a href="GDD.pdf" download class="btn btn-download">
             <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
             Descargar GDD (PDF)
           </a>
-          <p class="gdd-note">El enlace apunta a <code>GDD.pdf</code> en esta carpeta.</p>
         </div>
       </div>
     </section>
 
     <!-- ===================== SOBRE EL JUEGO ===================== -->
-    <section class="section section--alt" id="sobre" aria-labelledby="sobre-title">
+    <section class="section" id="sobre" aria-labelledby="sobre-title">
       <div class="container">
         <div class="block reveal">
           <p class="eyebrow">Sobre el juego</p>
@@ -625,7 +644,7 @@
             <article class="card">
               <div class="card-accent accent-peach" aria-hidden="true"></div>
               <h4>Victoria y derrota</h4>
-              <p style="margin-bottom:.7rem;"><strong style="color:var(--text)">No hay victoria final.</strong> El éxito se mide por la cantidad de notas acertadas: el puntaje.</p>
+              <p style="margin-bottom:.7rem;">La victoria se alcanza al llegar al puntaje de victoria configurado en el objeto <strong style="color:var(--text)">Juego</strong> (por defecto, 20 notas acertadas). Al llegar, la partida continúa; la victoria se anuncia al terminar la partida, solo si el puntaje final es igual o mayor a esa meta.</p>
               <p>Al pulsar una tecla equivocada o agotar el tiempo, los cuatro huevos gritan y se muestra la pantalla de puntaje final.</p>
             </article>
           </div>
@@ -696,10 +715,10 @@
     </section>
 
     <!-- ===================== EQUIPO Y CRÉDITOS ===================== -->
-    <section class="section" id="equipo" aria-labelledby="equipo-title">
+    <section class="section section--alt" id="equipo" aria-labelledby="equipo-title">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">04 · Equipo y créditos</p>
+          <p class="eyebrow">05 · Equipo y créditos</p>
           <h2 id="equipo-title">Responsables del proyecto</h2>
           <p>Créditos académicos y técnicos de Amneggsia.</p>
         </div>
@@ -712,33 +731,18 @@
               <p>Estudiante · Desarrollo, modelado 3D, lógica, menús y HUD.</p>
             </div>
           </article>
-          <article class="card person person--lilac reveal" style="--delay: 90ms">
-            <span class="person-mark" aria-hidden="true">MA</span>
-            <div>
-              <h3>Ing. Marco Avendaño Ajata</h3>
-              <p>Docente del proyecto.</p>
-            </div>
-          </article>
         </div>
 
-        <div class="card reveal" style="margin-top:1.2rem;">
-          <dl class="facts">
-            <div><dt>Paralelo</dt><dd>“A”</dd></div>
-            <div><dt>Gestión</dt><dd>II – 2026</dd></div>
-            <div><dt>Universidad / Ubicación</dt><dd>La Paz, 10 de agosto de 2026</dd></div>
-            <div><dt>Entregable</dt><dd>Versión WebGL para navegador de escritorio</dd></div>
-          </dl>
-        </div>
       </div>
     </section>
 
     <!-- ===================== RECURSOS Y ESTADO ===================== -->
-    <section class="section section--alt" id="estado" aria-labelledby="estado-title">
+    <section class="section" id="estado" aria-labelledby="estado-title">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">05 · Producción</p>
+          <p class="eyebrow">06 · Producción</p>
           <h2 id="estado-title">Recursos y estado del proyecto</h2>
-          <p>Relación fiel de los componentes integrados en la versión final y de las fuentes de los recursos.</p>
+          <p>Componentes integrados en esta versión y fuentes de los recursos utilizados.</p>
         </div>
 
         <div class="grid-2">
@@ -786,9 +790,6 @@
           <h3>Créditos académicos</h3>
           <ul>
             <li>Guzmán Choque Marco Antonio · Estudiante</li>
-            <li>Ing. Marco Avendaño Ajata · Docente</li>
-            <li>Paralelo “A” · Gestión II – 2026</li>
-            <li>La Paz, 10 de agosto de 2026</li>
           </ul>
         </div>
         <div>
@@ -878,6 +879,31 @@
       }
       if (!soportaWebGL()) document.getElementById('webgl-fallback').hidden = false;
 
+      /* ---------- Ajuste responsive del build Unity dentro del iframe ---------- */
+      var gameFrame = document.querySelector('.game-stage iframe');
+      function ajustarUnity() {
+        try {
+          var doc = gameFrame.contentDocument;
+          if (!doc || !doc.getElementById('unity-container')) return;
+          if (doc.getElementById('oc-embed-fit')) return;
+          var style = doc.createElement('style');
+          style.id = 'oc-embed-fit';
+          style.textContent = [
+            'html,body{height:100%;margin:0;overflow:hidden;background:#231F20;}',
+            '#unity-container.unity-desktop{position:absolute!important;inset:0!important;left:0!important;top:0!important;transform:none!important;width:100%!important;height:100%!important;display:grid!important;grid-template-rows:1fr 38px!important;}',
+            '#unity-fullscreen-container{position:relative!important;width:100%!important;height:100%!important;min-height:0!important;}',
+            '#unity-canvas{position:absolute!important;top:0;left:0;width:100%!important;height:100%!important;}',
+            '#unity-footer{width:100%!important;}',
+            '#unity-warning{z-index:20;}'
+          ].join('');
+          doc.head.appendChild(style);
+        } catch (err) { /* iframe no accesible */ }
+      }
+      if (gameFrame) {
+        gameFrame.addEventListener('load', ajustarUnity);
+        ajustarUnity();
+      }
+
       /* ---------- Pantalla completa ---------- */
       var fsBtn = document.getElementById('btnFullscreen');
       var fsLabel = document.getElementById('fsLabel');
@@ -915,6 +941,27 @@
       document.addEventListener('fullscreenchange', sincronizarBoton);
       document.addEventListener('webkitfullscreenchange', sincronizarBoton);
       document.addEventListener('mozfullscreenchange', sincronizarBoton);
+
+      /* Ocultar galería si no hay capturas disponibles */
+      var galeria = document.getElementById('galeria');
+      if (galeria) {
+        var shots = Array.prototype.slice.call(galeria.querySelectorAll('.shot'));
+        function revisarGaleria() {
+          var visibles = shots.filter(function (s) { return !s.hidden; }).length;
+          var vacia = visibles === 0;
+          galeria.hidden = vacia;
+          var linkGaleria = nav.querySelector('a[href="#galeria"]');
+          if (linkGaleria) linkGaleria.hidden = vacia;
+        }
+        shots.forEach(function (shot) {
+          var img = shot.querySelector('img');
+          if (!img) return;
+          if (img.complete) { if (img.naturalWidth === 0) shot.hidden = true; revisarGaleria(); }
+          img.addEventListener('load', revisarGaleria);
+          img.addEventListener('error', function () { shot.hidden = true; revisarGaleria(); });
+        });
+        revisarGaleria();
+      }
     })();
   </script>
 </body>
